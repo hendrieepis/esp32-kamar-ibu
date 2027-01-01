@@ -17,7 +17,7 @@ Cara ini mudah karena papannya langsung bertanya ke DeepSeek. Akibatnya, **kunci
 
 1. **Isi saldonya sedikit.** Kalau kuncinya bocor, kerugiannya tidak lebih dari saldo itu, asal isi ulang otomatisnya tidak menyala.
 2. **Pakai kunci khusus** untuk proyek ini, jadi bisa dihapus tanpa mengganggu yang lain.
-3. **Sebelum papannya berpindah tangan,** hapus kuncinya di situs DeepSeek, lalu kosongkan papannya: ikon PlatformIO, **hari-9**, **Platform**, **Erase Flash**.
+3. **Sebelum papannya berpindah tangan,** hapus kuncinya di situs DeepSeek, lalu kosongkan papannya: ikon PlatformIO, **bagian-6**, **Platform**, **Erase Flash**.
 4. **Sebelum mengunggah ke GitHub,** jalankan `git status`. `secrets.h` tidak boleh ada di daftarnya.
 
 **Telanjur tersebar?** Hapus kuncinya di situs DeepSeek sekarang juga, lalu buat yang baru. Menghapus berkasnya dari GitHub saja tidak cukup, karena riwayatnya masih tersimpan.
@@ -26,4 +26,4 @@ Cara ini mudah karena papannya langsung bertanya ke DeepSeek. Akibatnya, **kunci
 
 Pindahkan kuncinya ke server. Papan cuma membawa kartu yang bisa dicabut kapan saja, dan kunci DeepSeek tidak pernah ada di dalamnya. Caranya ada di [episode 2: kunci di server](https://hendrieepis.github.io/esp32-kunci-di-server/).
 
-[Lanjut ke tantangan](tantangan.md){ .tombol }
+[Kalau ada masalah](masalah.md){ .tombol }

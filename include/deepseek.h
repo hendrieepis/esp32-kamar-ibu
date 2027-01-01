@@ -1,4 +1,4 @@
-// Menyambung Wi-Fi dan bertanya ke DeepSeek. Dipakai semua hari, tidak perlu diubah.
+// Menyambung Wi-Fi dan bertanya ke DeepSeek. Dipakai semua bagian, tidak perlu diubah.
 #pragma once
 #include <Arduino.h>
 #include <ArduinoJson.h>

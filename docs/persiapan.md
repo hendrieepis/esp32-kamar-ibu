@@ -4,20 +4,32 @@
 
 | Barang | Dipakai di | Keterangan |
 |---|---|---|
-| Papan ESP32-S3 | semua hari | kami memakai kit ESP32-S3 N16R8 |
-| Kabel USB data dan laptop | semua hari | kabel yang cuma untuk mengisi daya tidak bisa dipakai |
-| Wi-Fi 2,4 GHz | semua hari | ESP32-S3 tidak bisa memakai Wi-Fi 5 GHz |
-| Akun DeepSeek dan sedikit saldo | semua hari | dibuat di [Memasang program](memasang.md#3-buat-kunci-deepseek) |
-| Lampu WS2812 | hari 1 | sering sudah menempel di papan ESP32-S3 |
-| 3 LED | hari 2 | dengan resistor |
-| Modul relay dan kipas USB | hari 3 | |
-| Buzzer pasif | hari 4 | |
-| DHT11 dan LM35 | hari 5 | |
-| Sensor cahaya (LDR) | hari 6 | dengan resistor 10k |
-| Potensiometer 10k dan 1 tombol | hari 7 | |
-| 2 tombol | hari 8 | |
+| Papan ESP32-S3 | semua bagian | kami memakai kit ESP32-S3 N16R8 |
+| Kabel USB data dan laptop | semua bagian | kabel yang cuma untuk mengisi daya tidak bisa dipakai |
+| Wi-Fi 2,4 GHz | semua bagian | ESP32-S3 tidak bisa memakai Wi-Fi 5 GHz |
+| Akun DeepSeek dan sedikit saldo | semua bagian | dibuat di [Memasang program](memasang.md#3-buat-kunci-deepseek) |
+| Lampu WS2812 | bagian 1 | sering sudah menempel di papan ESP32-S3 |
+| 3 LED | bagian 2 | dengan resistor |
+| Modul relay dan kipas USB | bagian 3 | |
+| Buzzer pasif | bagian 4 | |
+| DHT11 dan LM35 | bagian 5 | |
+| Sensor cahaya (LDR) | [tantangan cahaya](tantangan-cahaya.md) | dengan resistor 10k |
+| Potensiometer 10k dan 1 tombol | [tantangan kenop](tantangan-kenop.md) | |
+| 2 tombol | bagian 6 | |
+| Sensor pintu magnet dan servo | [tantangan pintu dan tirai](tantangan-pintu-tirai.md) | |
 
-Belum punya semuanya? Mulai saja dari yang ada. Hari yang alatnya belum ada bisa dicoba nanti.
+Belum punya semuanya? Mulai saja dari yang ada. Bagian yang alatnya belum ada bisa dicoba nanti.
+
+## Kalau kalian sudah kenal Arduino Uno
+
+Kodenya mirip. Yang beda:
+
+| | Arduino Uno | ESP32-S3 |
+|---|---|---|
+| Tegangan pin | 5 volt | **3,3 volt**, jangan diberi 5 volt |
+| Wi-Fi | perlu modul tambahan | sudah ada di dalam chip |
+| `analogRead` | 0 sampai 1023 | 0 sampai 4095 |
+| Dua pekerjaan bersamaan | tidak ada bawaannya | bisa, dipakai di [bagian 6](bagian-6.md) |
 
 ## Tabel pin
 
@@ -35,7 +47,7 @@ Kalau kit kalian sudah terangkai, cocokkan nomor pin-nya. Kalau merangkai sendir
 | Potensiometer | 4 | kaki tengah ke pin 4, dua kaki lain ke 3V3 dan GND |
 | BTN2, kirim | 40 | satu kaki ke pin 40, satu ke GND |
 | BTN1, matikan semua | 39 | satu kaki ke pin 39, satu ke GND |
-| IO1, panggil Kayla | 1 | satu kaki ke pin 1, satu ke GND |
+| IO1, panggil | 1 | satu kaki ke pin 1, satu ke GND |
 
 Rangkaian di kolom kanan adalah cara yang umum. Yang kami uji adalah kitnya, bukan rangkaian di breadboard.
 

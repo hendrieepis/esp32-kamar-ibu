@@ -1,6 +1,6 @@
 # Memasang program
 
-Halaman ini cukup dikerjakan sekali. Setelah itu, tiap hari tinggal mengunggah program hari itu.
+Halaman ini cukup dikerjakan sekali. Setelah itu, tiap bagian tinggal mengunggah programnya.
 
 ## 1. Pasang alatnya
 
@@ -26,7 +26,7 @@ Minimal 6.1.19. Kurang dari itu? Jalankan `pio upgrade`.
 2. Tempel alamat ini, lalu tekan Enter: `https://github.com/hendrieepis/esp32-kamar-ibu.git`
 3. Pilih folder tempat menyimpannya, lalu klik **Open**.
 
-**Berhasil kalau** di sisi kiri terlihat folder `hari-1` sampai `hari-9`, `include`, dan file `platformio.ini`.
+**Berhasil kalau** di sisi kiri terlihat folder `bagian-1` sampai `bagian-6`, tiga folder `tantangan`, `include`, dan file `platformio.ini`.
 
 ## 3. Buat kunci DeepSeek
 
@@ -54,17 +54,17 @@ Minimal 6.1.19. Kurang dari itu? Jalankan `pio upgrade`.
 
 `secrets.h` sudah didaftarkan di `.gitignore`, jadi tidak ikut terkirim kalau kalian mengunggah proyeknya lewat Git.
 
-## 5. Unggah hari pertama
+## 5. Unggah bagian pertama
 
 1. Sambungkan papannya ke laptop.
-2. Klik ikon PlatformIO, buka **hari-1**, lalu klik **Upload**.
+2. Klik ikon PlatformIO, buka **bagian-1**, lalu klik **Upload**.
 3. Tunggu. Pertama kali agak lama, karena PlatformIO mengunduh alat dan library-nya.
 4. Di menu yang sama, klik **Monitor**.
 
 Lebih suka mengetik perintah?
 
 ```bash
-pio run -e hari-1 -t upload
+pio run -e bagian-1 -t upload
 pio device monitor
 ```
 
@@ -74,4 +74,4 @@ pio device monitor
 
     Masih butuh isi lamanya? Cadangkan dulu dengan `esptool read-flash`. Simpan sendiri, karena isinya bisa memuat password Wi-Fi.
 
-[Mulai hari pertama](hari-1.md){ .tombol }
+[Kenalan dengan DeepSeek](deepseek.md){ .tombol }

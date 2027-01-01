@@ -1,6 +1,6 @@
 site_name: Kamar Ibu, ESP32-S3 + DeepSeek
 site_url: https://hendrieepis.github.io/esp32-kamar-ibu/
-site_description: Tutorial sembilan hari menyambungkan lampu, relay, buzzer, sensor, dan tombol ESP32-S3 ke DeepSeek AI
+site_description: Tutorial menambahkan lampu, LED, relay, buzzer, sensor, dan tombol ESP32-S3 satu per satu ke DeepSeek AI
 repo_url: https://github.com/hendrieepis/esp32-kamar-ibu
 edit_uri: ""
 theme:
@@ -13,21 +13,21 @@ markdown_extensions: [admonition, attr_list, md_in_html]
 validation:
   anchors: warn
 nav:
-  - Kenapa perlu: index.md
-  - Hari nol, merancang: rancangan.md
+  - Mulai di sini: index.md
   - Yang disiapkan: persiapan.md
   - Memasang program: memasang.md
-  - Hari 1, lampu kamar: hari-1.md
-  - Hari 2, tiga pengingat: hari-2.md
-  - Hari 3, kipas: hari-3.md
-  - Hari 4, memanggil Kayla: hari-4.md
-  - Hari 5, suhu: hari-5.md
-  - Hari 6, cahaya: hari-6.md
-  - Hari 7, kenop dan tombol: hari-7.md
-  - Hari 8, tanpa internet: hari-8.md
-  - Hari 9, digabung: hari-9.md
-  - Menambah alat sendiri: tambah-alat.md
-  - Kunci di dalam papan: kunci.md
+  - Kenalan dengan DeepSeek: deepseek.md
+  - Bagian 1, LED RGB: bagian-1.md
+  - Bagian 2, tiga LED: bagian-2.md
+  - Bagian 3, relay: bagian-3.md
+  - Bagian 4, buzzer: bagian-4.md
+  - Bagian 5, sensor suhu: bagian-5.md
+  - Bagian 6, tombol darurat: bagian-6.md
+  - Menggabungkan semuanya: menggabungkan.md
   - Tantangan: tantangan.md
+  - Tantangan, sensor cahaya: tantangan-cahaya.md
+  - Tantangan, kenop: tantangan-kenop.md
+  - Tantangan, pintu dan tirai: tantangan-pintu-tirai.md
+  - Kunci di dalam papan: kunci.md
   - Kalau ada masalah: masalah.md
   - Catatan: catatan.md

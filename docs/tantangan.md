@@ -1,31 +1,20 @@
 # Tantangan
 
-Kerjakan dengan empat langkah yang sama: pasang, coba sendiri, kenalkan, uji. Selain yang pertama, tantangan ini belum kami coba.
+Tiga tantangan pertama ada tutorial lengkapnya. Coba sendiri dulu, baru bandingkan. Ketiganya ditambahkan ke **bagian 6**, dan tidak ada baris lama yang diganti.
 
-## 1. Sensor pintu dan tirai
+| Tantangan | Yang dipelajari | Folder |
+|---|---|---|
+| [Sensor cahaya](tantangan-cahaya.md) | sensor yang mengubah hasil aturan lama | `tantangan-cahaya` |
+| [Kenop dan tombol kirim](tantangan-kenop.md) | menyuruh tanpa mengetik | `tantangan-kenop` |
+| [Sensor pintu dan tirai](tantangan-pintu-tirai.md) | satu masukan dan satu keluaran sekaligus | `tantangan-pintu-tirai` |
 
-Ikuti [Menambah alat sendiri](tambah-alat.md) tanpa menyalin folder `tambah-alat`. Kalau macet, baru bandingkan.
+## Kalau masih mau lagi
 
-## 2. Ganti penghuninya
+Yang ini belum kami coba.
 
-Ubah surat dan batasnya untuk orang yang kalian sayangi. Siapa yang kalian bantu? Kalimat apa yang biasa dia ucapkan?
+- **Kipas berhenti sendiri** setelah satu jam, tanpa bertanya ke AI. Petunjuk: catat `millis()` waktu kipas menyala, lalu cek selisihnya di `loop()`.
+- **Nada berbeda** untuk tiga kali panggil. Petunjuk: `ledcWriteTone(PIN_BUZZER, 3000)`.
+- **Gabungkan ketiga tantangan** di satu program. Cari tabrakannya: apa yang menggerakkan lampu, dan apa yang menggerakkan kipas?
+- **Pindahkan kuncinya ke server**, supaya papannya aman dibagikan. Caranya di [episode 2](https://hendrieepis.github.io/esp32-kunci-di-server/).
 
-Petunjuk: yang diubah cukup kalimat "Kamu menemani Ibu ..." dan artinya tiap alat. Bentuk JSON-nya jangan diubah.
-
-## 3. Nada yang berbeda
-
-Sekarang bunyinya sama untuk semua panggilan. Buat nada tinggi kalau dipanggil tiga kali.
-
-Petunjuk: `ledcWriteTone(PIN_BUZZER, 3000)` mengubah nadanya.
-
-## 4. Kipas berhenti sendiri
-
-Buat kipasnya mati setelah satu jam, **tanpa** bertanya ke AI.
-
-Petunjuk: catat `millis()` waktu kipas menyala, lalu cek selisihnya di `loop()`.
-
-## 5. Pindahkan kuncinya
-
-Supaya papannya aman dibagikan, pindahkan kuncinya ke server. Caranya di [episode 2](https://hendrieepis.github.io/esp32-kunci-di-server/).
-
-[Kalau ada masalah](masalah.md){ .tombol }
+[Mulai dari sensor cahaya](tantangan-cahaya.md){ .tombol }

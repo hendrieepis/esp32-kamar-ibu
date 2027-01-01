@@ -11,7 +11,7 @@ jobs:
       - run: pip install platformio
       # Kunci dan password asli tidak ada di repo, jadi dipakai isi contohnya.
       - run: cp include/secrets.example.h include/secrets.h
-      - run: pio run || pio run  # default_envs: hari-9
-      - run: for h in 1 2 3 4 5 6 7 8; do pio run -e hari-$h || exit 1; done; pio run -e tambah-alat
+      - run: pio run || pio run  # default_envs: bagian-6
+      - run: for b in bagian-1 bagian-2 bagian-3 bagian-4 bagian-5 tantangan-cahaya tantangan-kenop tantangan-pintu-tirai; do pio run -e $b || exit 1; done
       - name: Uji pemeriksa jawaban
-        run: g++ -std=c++17 -Wall -I include -I .pio/libdeps/hari-9/ArduinoJson/src uji/uji.cpp -o /tmp/uji && /tmp/uji
+        run: g++ -std=c++17 -Wall -I bagian-6 -I .pio/libdeps/bagian-6/ArduinoJson/src uji/uji.cpp -o /tmp/uji && /tmp/uji
