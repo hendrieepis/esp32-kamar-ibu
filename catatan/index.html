@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="id" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://hendrieepis.github.io/esp32-kamar-ibu/catatan/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Catatan - Kamar Ibu, ESP32-S3 + DeepSeek</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../gaya.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Catatan";
+        var mkdocs_page_input_path = "catatan.md";
+        var mkdocs_page_url = "/esp32-kamar-ibu/catatan/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Kamar Ibu, ESP32-S3 + DeepSeek
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Telusuri dokumen" aria-label="Telusuri dokumen" title="Ketik istilah pencarian di sini" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu navigasi">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Mulai di sini</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../persiapan/">Yang disiapkan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../memasang/">Memasang program</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../deepseek/">Kenalan dengan DeepSeek</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../bagian-1/">Bagian 1, LED RGB</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../bagian-2/">Bagian 2, tiga LED</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../bagian-3/">Bagian 3, relay</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../bagian-4/">Bagian 4, buzzer</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../bagian-5/">Bagian 5, sensor suhu</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../bagian-6/">Bagian 6, tombol darurat</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../menggabungkan/">Menggabungkan semuanya</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tantangan/">Tantangan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tantangan-cahaya/">Tantangan, sensor cahaya</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tantangan-kenop/">Tantangan, kenop</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tantangan-pintu-tirai/">Tantangan, pintu dan tirai</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../kunci/">Kunci di dalam papan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../masalah/">Kalau ada masalah</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Catatan</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#yang-harus-dijaga">Yang harus dijaga</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#sudah-dicoba">Sudah dicoba?</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#rujukan">Rujukan</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menu navigasi seluler">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Kamar Ibu, ESP32-S3 + DeepSeek</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Dokumen"></a></li>
+      <li class="breadcrumb-item active">Catatan</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="catatan">Catatan</h1>
+<h2 id="yang-harus-dijaga">Yang harus dijaga</h2>
+<ul>
+<li><strong>Bukan alat kesehatan atau keselamatan.</strong> AI-nya dilarang memberi saran obat, dan lampu pengingatnya cuma mencatat yang diucapkan.</li>
+<li><strong>Kuncinya ada di dalam papan.</strong> Baca lagi <a href="../kunci/#boleh-atau-tidak">kapan itu boleh</a>.</li>
+<li><strong>Kalimat dan keadaan kamar diproses di server DeepSeek.</strong> Minta izin dulu kalau dipasang di kamar orang lain.</li>
+<li><strong>AI bisa keliru</strong>, dan jawabannya bisa berubah untuk kalimat yang sama.</li>
+<li><strong>Listriknya putus? Keadaannya lupa.</strong> Papan mulai lagi dari semua alat mati.</li>
+</ul>
+<h2 id="sudah-dicoba">Sudah dicoba?</h2>
+<table>
+<thead>
+<tr>
+<th>Yang dicoba</th>
+<th>Hasilnya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bagian 1, dari laptop ke DeepSeek asli dengan sensor tiruan</td>
+<td>80 dari 80 benar</td>
+</tr>
+<tr>
+<td>Bagian 2, dengan kalimat bagian 1 diuji lagi</td>
+<td>139 dari 140</td>
+</tr>
+<tr>
+<td>Bagian 3, dengan semua kalimat sebelumnya</td>
+<td>236 dari 240</td>
+</tr>
+<tr>
+<td>Bagian 4, dengan semua kalimat sebelumnya</td>
+<td>278 dari 280</td>
+</tr>
+<tr>
+<td>Bagian 5, dengan semua kalimat sebelumnya</td>
+<td>316 dari 320</td>
+</tr>
+<tr>
+<td>Tantangan cahaya, kenop, pintu dan tirai</td>
+<td>173 dari 180, 183 dari 190, 190 dari 190</td>
+</tr>
+<tr>
+<td>Yang meleset</td>
+<td>paling sering kipas ikut menyala waktu cuma ditanya "kamarnya pengap nggak?", dan lampu ikut menyala waktu "selamat pagi"</td>
+</tr>
+<tr>
+<td>Bentuk jawaban lama, semua alat ditulis ulang</td>
+<td>di kamar gelap, lampu ikut menyala di 35 dari 50 percobaan</td>
+</tr>
+<tr>
+<td>Di kit ESP32-S3 dengan DeepSeek asli, bagian 1, 3, dan 6</td>
+<td>semua kalimatnya benar, 0,75 sampai 1,6 detik. Bagian 6 diuji dengan sepuluh kalimat berurutan</td>
+</tr>
+<tr>
+<td>Pemeriksa jawaban, di laptop</td>
+<td>19 dari 19 uji lolos, termasuk jawaban yang sengaja dirusak</td>
+</tr>
+<tr>
+<td>DHT11 di kit</td>
+<td>terbaca</td>
+</tr>
+<tr>
+<td>LM35 di kit</td>
+<td>belum terbaca benar (sekitar 205 derajat), jadi jawaban soal teh baru diuji dengan angka tiruan</td>
+</tr>
+<tr>
+<td>Tombol matikan semua dan panggil</td>
+<td>diuji di kit dengan tekanan yang ditirukan lewat program, di versi sebelum susunan ini. Ditekan dengan jari: belum dicatat</td>
+</tr>
+<tr>
+<td>Ketiga tantangan di kit</td>
+<td>sebelas kalimat, benar semua. Cahaya baru dicoba di kamar gelap, dan kenopnya dicoba dengan kalimat yang diketik, belum dengan tombolnya. Pintu dan tirai tanpa sensor dan servo sungguhan</td>
+</tr>
+<tr>
+<td>Warna lampu dilihat langsung, servo dan sensor pintu sungguhan, menyala sehari penuh</td>
+<td>belum diuji</td>
+</tr>
+</tbody>
+</table>
+<p>Kalimat uji tiap bagian diulang 20 kali, kalimat tantangan 10 kali. Cerita di pembuka videonya rekaan.</p>
+<h2 id="rujukan">Rujukan</h2>
+<ul>
+<li><a href="https://api-docs.deepseek.com/">Dokumentasi DeepSeek</a></li>
+<li><a href="https://docs.espressif.com/projects/arduino-esp32/">Dokumentasi Arduino untuk ESP32</a></li>
+<li><a href="https://arduinojson.org/">ArduinoJson</a></li>
+</ul>
+<p>Sebelumnya: <a href="https://hendrieepis.github.io/esp32-remote-kalimat/">episode 1, remote kalimat bebas</a>. Lanjutan yang paling pas: <a href="https://hendrieepis.github.io/esp32-kunci-di-server/">episode 3, kunci di server</a>.</p>
+<p>Videonya: <a href="https://youtu.be/-nK6ynqQS0M">episode 2 seri ESP32 + AI</a>.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navigasi Footer">
+        <a href="../masalah/" class="btn btn-neutral float-left" title="Kalau ada masalah"><span class="icon icon-circle-arrow-left"></span> Sebelumnya</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Dibangun dengan <a href="https://www.mkdocs.org/">MkDocs</a> menggunakan <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> yang disediakan oleh <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versi">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/hendrieepis/esp32-kamar-ibu" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../masalah/" style="color: #fcfcfc">&laquo; Sebelumnya</a></span>
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

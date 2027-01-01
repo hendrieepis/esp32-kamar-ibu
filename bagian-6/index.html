@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="id" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://hendrieepis.github.io/esp32-kamar-ibu/bagian-6/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Bagian 6, tombol darurat - Kamar Ibu, ESP32-S3 + DeepSeek</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../gaya.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Bagian 6, tombol darurat";
+        var mkdocs_page_input_path = "bagian-6.md";
+        var mkdocs_page_url = "/esp32-kamar-ibu/bagian-6/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Kamar Ibu, ESP32-S3 + DeepSeek
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Telusuri dokumen" aria-label="Telusuri dokumen" title="Ketik istilah pencarian di sini" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu navigasi">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Mulai di sini</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../persiapan/">Yang disiapkan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../memasang/">Memasang program</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../deepseek/">Kenalan dengan DeepSeek</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../bagian-1/">Bagian 1, LED RGB</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../bagian-2/">Bagian 2, tiga LED</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../bagian-3/">Bagian 3, relay</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../bagian-4/">Bagian 4, buzzer</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../bagian-5/">Bagian 5, sensor suhu</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Bagian 6, tombol darurat</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#1-pasang">1. Pasang</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2-coba-sendiri">2. Coba sendiri</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#3-kode-yang-ditambahkan">3. Kode yang ditambahkan</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#4-uji">4. Uji</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../menggabungkan/">Menggabungkan semuanya</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tantangan/">Tantangan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tantangan-cahaya/">Tantangan, sensor cahaya</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tantangan-kenop/">Tantangan, kenop</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tantangan-pintu-tirai/">Tantangan, pintu dan tirai</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../kunci/">Kunci di dalam papan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../masalah/">Kalau ada masalah</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../catatan/">Catatan</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menu navigasi seluler">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Kamar Ibu, ESP32-S3 + DeepSeek</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Dokumen"></a></li>
+      <li class="breadcrumb-item active">Bagian 6, tombol darurat</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="bagian-6-tombol-darurat">Bagian 6: tombol darurat</h1>
+<p>Alat: <strong>dua tombol</strong>, pin <strong>39</strong> dan <strong>1</strong>. Folder: <code>bagian-6</code>. Bagian 1 sampai 5 tetap.</p>
+<p>Kalau internetnya putus, DeepSeek tidak bisa ditanya. Jadi dua tombol ini <strong>tidak menambah apa pun di surat</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Tombol</th>
+<th>Pin</th>
+<th>Gunanya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BTN1</td>
+<td>39</td>
+<td>mematikan semuanya</td>
+</tr>
+<tr>
+<td>IO1</td>
+<td>1</td>
+<td>membunyikan buzzer selama ditekan</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-pasang">1. Pasang</h2>
+<p>Tiap tombol: satu kaki ke pin, satu kaki ke GND.</p>
+<h2 id="2-coba-sendiri">2. Coba sendiri</h2>
+<pre><code class="language-cpp">pinMode(39, INPUT_PULLUP);
+Serial.println(digitalRead(39));    // dilepas 1, ditekan 0
+</code></pre>
+<p><code>INPUT_PULLUP</code> membuat pin bernilai 1 kalau dibiarkan. Waktu ditekan, pin tersambung ke GND, jadi yang terbaca 0 atau <code>LOW</code>.</p>
+<h2 id="3-kode-yang-ditambahkan">3. Kode yang ditambahkan</h2>
+<p>Masalahnya: waktu menunggu jawaban DeepSeek, <code>loop()</code> berhenti sebentar. Kalau tombolnya dibaca di <code>loop()</code>, tombolnya ikut menunggu. Jadi dibuat pekerjaan <strong>kedua</strong> yang berjalan di sampingnya:</p>
+<pre><code class="language-cpp">xTaskCreate(jagaTombol, &quot;tombol&quot;, 4096, NULL, 1, NULL);
+</code></pre>
+<p>Isinya mengecek dua tombol, 50 kali sedetik:</p>
+<pre><code class="language-cpp">bool mati = digitalRead(PIN_MATI) == LOW;
+if (mati &amp;&amp; !mematikan) matikanSemua();
+bool ditekan = digitalRead(PIN_PANGGIL) == LOW;
+if (ditekan != memanggil) ledcWrite(PIN_BUZZER, ditekan ? 512 : 0);
+</code></pre>
+<p>Lalu bagaimana kalau "matikan semua" ditekan <strong>waktu menunggu jawaban</strong>? Jawaban yang datang terlambat dibuang, supaya alatnya tidak menyala lagi sendiri:</p>
+<pre><code class="language-cpp">if (dibatalkan) return;  // tombol &quot;matikan semua&quot; ditekan waktu menunggu
+</code></pre>
+<h2 id="4-uji">4. Uji</h2>
+<table>
+<thead>
+<tr>
+<th>Lakukan</th>
+<th>Yang diharapkan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>nyalakan beberapa alat, tekan BTN1</td>
+<td>semuanya mati</td>
+</tr>
+<tr>
+<td>tahan IO1</td>
+<td>buzzer berbunyi sampai dilepas</td>
+</tr>
+<tr>
+<td>matikan Wi-Fi rumah, tekan keduanya</td>
+<td>tetap bekerja</td>
+</tr>
+</tbody>
+</table>
+<p><a class="tombol" href="../menggabungkan/">Cara menggabungkan</a></p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navigasi Footer">
+        <a href="../bagian-5/" class="btn btn-neutral float-left" title="Bagian 5, sensor suhu"><span class="icon icon-circle-arrow-left"></span> Sebelumnya</a>
+        <a href="../menggabungkan/" class="btn btn-neutral float-right" title="Menggabungkan semuanya">Selanjutnya <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Dibangun dengan <a href="https://www.mkdocs.org/">MkDocs</a> menggunakan <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> yang disediakan oleh <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versi">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/hendrieepis/esp32-kamar-ibu" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../bagian-5/" style="color: #fcfcfc">&laquo; Sebelumnya</a></span>
+    
+    
+      <span><a href="../menggabungkan/" style="color: #fcfcfc">Selanjutnya &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

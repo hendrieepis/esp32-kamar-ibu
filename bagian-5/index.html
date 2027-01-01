@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="id" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://hendrieepis.github.io/esp32-kamar-ibu/bagian-5/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Bagian 5, sensor suhu - Kamar Ibu, ESP32-S3 + DeepSeek</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../gaya.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Bagian 5, sensor suhu";
+        var mkdocs_page_input_path = "bagian-5.md";
+        var mkdocs_page_url = "/esp32-kamar-ibu/bagian-5/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Kamar Ibu, ESP32-S3 + DeepSeek
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Telusuri dokumen" aria-label="Telusuri dokumen" title="Ketik istilah pencarian di sini" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu navigasi">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Mulai di sini</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../persiapan/">Yang disiapkan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../memasang/">Memasang program</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../deepseek/">Kenalan dengan DeepSeek</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../bagian-1/">Bagian 1, LED RGB</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../bagian-2/">Bagian 2, tiga LED</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../bagian-3/">Bagian 3, relay</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../bagian-4/">Bagian 4, buzzer</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Bagian 5, sensor suhu</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#1-pasang">1. Pasang</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2-coba-sendiri-tanpa-ai">2. Coba sendiri, tanpa AI</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#3-sensor-ditempel-ke-keadaan">3. Sensor ditempel ke keadaan</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#4-tambahkan-satu-blok-di-surat">4. Tambahkan satu blok di surat</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#5-kode-yang-ditambahkan">5. Kode yang ditambahkan</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#6-uji-yang-baru-lalu-yang-lama">6. Uji yang baru, lalu yang lama</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../bagian-6/">Bagian 6, tombol darurat</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../menggabungkan/">Menggabungkan semuanya</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tantangan/">Tantangan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tantangan-cahaya/">Tantangan, sensor cahaya</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tantangan-kenop/">Tantangan, kenop</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tantangan-pintu-tirai/">Tantangan, pintu dan tirai</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../kunci/">Kunci di dalam papan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../masalah/">Kalau ada masalah</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../catatan/">Catatan</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menu navigasi seluler">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Kamar Ibu, ESP32-S3 + DeepSeek</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Dokumen"></a></li>
+      <li class="breadcrumb-item active">Bagian 5, sensor suhu</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="bagian-5-sensor-suhu">Bagian 5: sensor suhu</h1>
+<p>Alat: <strong>DHT11</strong> pin <strong>2</strong>, <strong>LM35</strong> pin <strong>5</strong>. Folder: <code>bagian-5</code>. Bagian 1 sampai 4 tetap.</p>
+<p>Sebelum mengunggah, coba dulu di program bagian 4:</p>
+<pre><code>    tehnya masih panas nggak?
+</code></pre>
+<p>Dia menjawab belum punya sensornya. Itu kerja surat dasar: "bilang belum ada, jangan menebak".</p>
+<h2 id="1-pasang">1. Pasang</h2>
+<ul>
+<li><strong>DHT11</strong> untuk udara kamar: data ke pin 2, VCC ke 3V3, GND.</li>
+<li><strong>LM35</strong> untuk gelas: kaki tengah ke pin 5, VCC ke 5V, GND. Tempel di <strong>luar</strong> gelas, jangan dicelupkan.</li>
+</ul>
+<h2 id="2-coba-sendiri-tanpa-ai">2. Coba sendiri, tanpa AI</h2>
+<p>Tiap 10 milivolt dari LM35 berarti 1 derajat:</p>
+<pre><code class="language-cpp">Serial.println(analogReadMilliVolts(5) / 10.0);
+</code></pre>
+<p><strong>Berhasil kalau</strong> angkanya mendekati suhu ruangan. Di atas 110? Lihat <a href="../masalah/#alatnya">masalah LM35</a>.</p>
+<h2 id="3-sensor-ditempel-ke-keadaan">3. Sensor ditempel ke keadaan</h2>
+<p>Sensor itu <strong>dibaca</strong>, bukan digerakkan. Jadi tidak ada di <code>ubah</code>, dan pemeriksanya tidak berubah. Angkanya diubah jadi kata, lalu ikut dikirim:</p>
+<pre><code>    Sensor: suhu kamar 28 derajat, lembap 60 persen, gelas 52 derajat. Alat sekarang: ...
+</code></pre>
+<h2 id="4-tambahkan-satu-blok-di-surat">4. Tambahkan satu blok di surat</h2>
+<pre><code class="language-cpp">// Bagian 5: sensor suhu
+&quot;Suhu kamar di atas 30 derajat berarti panas. Gelas di atas 45 derajat berarti minumannya masih panas. &quot;
+&quot;Suhu dipakai untuk menjawab, bukan alasan mengubah alat. &quot;
+</code></pre>
+<p>Tulis batasnya, karena "panas" untuk kamar dan untuk teh berbeda. Kalimat kedua mencegah kipas menyala sendiri waktu orang cuma bertanya.</p>
+<h2 id="5-kode-yang-ditambahkan">5. Kode yang ditambahkan</h2>
+<p>LM35 dibaca 16 kali lalu dirata-rata, supaya angkanya tidak goyang:</p>
+<pre><code class="language-cpp">for (int i = 0; i &lt; 16; i++) jumlah += analogReadMilliVolts(PIN_GELAS);
+return jumlah / 16 / 10.0;  // 10 milivolt = 1 derajat
+</code></pre>
+<p>Lalu jadi kata:</p>
+<pre><code class="language-cpp">if (gelas &gt; 110) s += &quot;, suhu gelas tidak terbaca&quot;;  // tidak masuk akal: cek kabelnya
+else s += &quot;, gelas &quot; + String(gelas, 0) + &quot; derajat&quot;;
+</code></pre>
+<p>Di papan uji kami, LM35 pernah terbaca sekitar 205 derajat. Lebih baik bilang "tidak terbaca" daripada mengirim angka yang salah. DHT11 dibaca oleh <code>include/dht11.h</code>.</p>
+<h2 id="6-uji-yang-baru-lalu-yang-lama">6. Uji yang baru, lalu yang lama</h2>
+<table>
+<thead>
+<tr>
+<th>Ketik</th>
+<th>Yang diharapkan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tehnya masih panas nggak?</td>
+<td>menjawab memakai angka sensornya, tidak ada alat yang berubah</td>
+</tr>
+<tr>
+<td>kamarnya pengap nggak?</td>
+<td>menjawab saja. Kadang kipasnya ikut menyala, lihat <a href="../catatan/#sudah-dicoba">catatan</a></td>
+</tr>
+<tr>
+<td>aduh gerah ya</td>
+<td>relay menyala</td>
+</tr>
+<tr>
+<td>aku mau baca buku</td>
+<td>lampu putih terang</td>
+</tr>
+</tbody>
+</table>
+<p>DHT11 kasar, bisa meleset sekitar 2 derajat.</p>
+<p><a class="tombol" href="../bagian-6/">Lanjut ke bagian 6</a></p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navigasi Footer">
+        <a href="../bagian-4/" class="btn btn-neutral float-left" title="Bagian 4, buzzer"><span class="icon icon-circle-arrow-left"></span> Sebelumnya</a>
+        <a href="../bagian-6/" class="btn btn-neutral float-right" title="Bagian 6, tombol darurat">Selanjutnya <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Dibangun dengan <a href="https://www.mkdocs.org/">MkDocs</a> menggunakan <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> yang disediakan oleh <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versi">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/hendrieepis/esp32-kamar-ibu" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../bagian-4/" style="color: #fcfcfc">&laquo; Sebelumnya</a></span>
+    
+    
+      <span><a href="../bagian-6/" style="color: #fcfcfc">Selanjutnya &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

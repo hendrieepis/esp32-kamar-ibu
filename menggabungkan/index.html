@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="id" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://hendrieepis.github.io/esp32-kamar-ibu/menggabungkan/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Menggabungkan semuanya - Kamar Ibu, ESP32-S3 + DeepSeek</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../gaya.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Menggabungkan semuanya";
+        var mkdocs_page_input_path = "menggabungkan.md";
+        var mkdocs_page_url = "/esp32-kamar-ibu/menggabungkan/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Kamar Ibu, ESP32-S3 + DeepSeek
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Telusuri dokumen" aria-label="Telusuri dokumen" title="Ketik istilah pencarian di sini" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu navigasi">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Mulai di sini</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../persiapan/">Yang disiapkan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../memasang/">Memasang program</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../deepseek/">Kenalan dengan DeepSeek</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../bagian-1/">Bagian 1, LED RGB</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../bagian-2/">Bagian 2, tiga LED</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../bagian-3/">Bagian 3, relay</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../bagian-4/">Bagian 4, buzzer</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../bagian-5/">Bagian 5, sensor suhu</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../bagian-6/">Bagian 6, tombol darurat</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Menggabungkan semuanya</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#surat-lengkapnya">Surat lengkapnya</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#empat-tambahan-untuk-tiap-alat">Empat tambahan untuk tiap alat</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#kalau-aturannya-bertabrakan">Kalau aturannya bertabrakan</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#di-surat-atau-di-program">Di surat, atau di program?</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#cara-mengujinya">Cara mengujinya</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tantangan/">Tantangan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tantangan-cahaya/">Tantangan, sensor cahaya</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tantangan-kenop/">Tantangan, kenop</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tantangan-pintu-tirai/">Tantangan, pintu dan tirai</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../kunci/">Kunci di dalam papan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../masalah/">Kalau ada masalah</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../catatan/">Catatan</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menu navigasi seluler">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Kamar Ibu, ESP32-S3 + DeepSeek</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Dokumen"></a></li>
+      <li class="breadcrumb-item active">Menggabungkan semuanya</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="menggabungkan-semuanya">Menggabungkan semuanya</h1>
+<p>Ini halaman terpentingnya. Dengan cara ini, kalian bisa menambah alat apa saja.</p>
+<h2 id="surat-lengkapnya">Surat lengkapnya</h2>
+<p>Setelah enam bagian, suratnya seperti ini. Blok pertama masih sama persis dengan di bagian 1:</p>
+<pre><code class="language-cpp">// Surat dasar
+&quot;Kamu mengatur alat di kamar lewat papan ESP32-S3. &quot;
+&quot;Alat dan sensormu cuma yang disebut di surat ini. Selain itu belum ada: &quot;
+&quot;bilang belum ada, jangan menebak dan jangan mengaku sudah melakukannya. &quot;
+&quot;Jawab selalu dengan JSON berbentuk {\&quot;ubah\&quot;:{},\&quot;pesan\&quot;:\&quot;\&quot;}. &quot;
+&quot;Isi \&quot;ubah\&quot; cuma alat yang perlu berubah karena kalimat pengguna, beserta angka barunya. &quot;
+&quot;Alat lain jangan ditulis. Cuma bertanya, atau alatnya belum ada: \&quot;ubah\&quot; kosong. &quot;
+&quot;\&quot;pesan\&quot;: bahasa Indonesia yang hangat, paling banyak 60 huruf, tanpa emoji, jangan memberi saran obat. &quot;
+// Bagian 1: LED RGB
+&quot;Alat \&quot;warna\&quot;: lampu, berisi [merah,hijau,biru], masing-masing 0 sampai 255, mati berarti [0,0,0]. &quot;
+&quot;Diubah cuma kalau pengguna membicarakan lampu, membaca, atau tidur. &quot;
+&quot;Mau membaca: putih terang. Mau tidur: oranye redup, tiap angka paling banyak 40. &quot;
+// Bagian 2: tiga LED
+&quot;Alat \&quot;makan\&quot;, \&quot;minum\&quot;, \&quot;obat\&quot;: tiga lampu pengingat. 1 menyala kalau belum dilakukan, 0 mati kalau sudah. &quot;
+&quot;Ubah cuma yang disebut. Hari baru: ketiganya 1. &quot;
+// Bagian 3: relay
+&quot;Alat \&quot;kipas\&quot;: 1 menyala, 0 mati. Kegerahan: 1. Kedinginan atau meriang: 0. &quot;
+&quot;Meriang sekaligus gerah: 0. &quot;
+&quot;Mau tidur bukan alasan mematikan kipas: jangan tulis kipas. &quot;
+// Bagian 4: buzzer
+&quot;Alat \&quot;bunyi\&quot;: berapa kali buzzer berbunyi. Minta dipanggilkan orang: 1. Butuh pertolongan segera: 3. &quot;
+// Bagian 5: sensor suhu
+&quot;Suhu kamar di atas 30 derajat berarti panas. Gelas di atas 45 derajat berarti minumannya masih panas. &quot;
+&quot;Suhu dipakai untuk menjawab, bukan alasan mengubah alat. &quot;
+</code></pre>
+<h2 id="empat-tambahan-untuk-tiap-alat">Empat tambahan untuk tiap alat</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Yang ditambahkan</th>
+<th>Tempatnya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>nomor pinnya</td>
+<td>atas <code>main.cpp</code>, dan <code>setup()</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>satu blok di surat</td>
+<td><code>SURAT</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>satu baris di pemeriksa</td>
+<td><code>perintah.h</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>satu baris yang menggerakkan</td>
+<td><code>gerakkan()</code></td>
+</tr>
+</tbody>
+</table>
+<p>Keadaannya juga dilaporkan di <code>bacaKeadaan()</code>. Kalau alatnya <strong>sensor</strong>, langkah 3 dan 4 tidak perlu. Gantinya, angkanya diubah jadi kata di <code>bacaKeadaan()</code>.</p>
+<h2 id="kalau-aturannya-bertabrakan">Kalau aturannya bertabrakan</h2>
+<p>Tabrakan terjadi kalau dua aturan menggerakkan alat yang <strong>sama</strong>. Setiap menambah blok, tanyakan:</p>
+<ol>
+<li>Aturan mana yang menggerakkan alat ini juga?</li>
+<li>Bisakah keduanya terjadi di satu kalimat?</li>
+<li>Kalau bisa, siapa pemenangnya? <strong>Tulis.</strong></li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Tabrakan</th>
+<th>Pemenang yang ditulis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>gerah (1) dan meriang (0)</td>
+<td><code>Meriang sekaligus gerah: 0.</code></td>
+</tr>
+<tr>
+<td>gerah (1) dan mau tidur</td>
+<td><code>Mau tidur bukan alasan mematikan kipas: jangan tulis kipas.</code></td>
+</tr>
+<tr>
+<td>membaca dan kamar terang (<a href="../tantangan-cahaya/">tantangan</a>)</td>
+<td><code>kalau kamar terang, warna [0,0,0].</code></td>
+</tr>
+</tbody>
+</table>
+<p>Tidak perlu menulis semua kemungkinan. Tulis yang memang ditemukan waktu menguji.</p>
+<h2 id="di-surat-atau-di-program">Di surat, atau di program?</h2>
+<table>
+<thead>
+<tr>
+<th>Kalau ...</th>
+<th>Taruh di</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>soal maksud kalimat orang</td>
+<td>surat</td>
+</tr>
+<tr>
+<td>harus selalu benar: batas angka, jawaban rusak</td>
+<td>program (<code>perintah.h</code>)</td>
+</tr>
+<tr>
+<td>harus bekerja tanpa internet</td>
+<td>program (tombol)</td>
+</tr>
+</tbody>
+</table>
+<p>Surat itu permintaan. Program itu pagar.</p>
+<h2 id="cara-mengujinya">Cara mengujinya</h2>
+<ol>
+<li><strong>Simpan semua kalimat uji</strong> dalam satu daftar.</li>
+<li><strong>Uji lagi dari awal</strong> setiap menambah blok, bukan cuma yang baru.</li>
+<li><strong>Ulangi berkali-kali.</strong> Jawaban AI bisa berubah untuk kalimat yang sama.</li>
+<li><strong>Mulai dari keadaan yang berbeda.</strong> Kipas menyala, kipas mati, lampu menyala.</li>
+</ol>
+<p>Hasil uji kami ada di <a href="../catatan/#sudah-dicoba">Catatan</a>.</p>
+<p><a class="tombol" href="../tantangan/">Lanjut ke tantangan</a></p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navigasi Footer">
+        <a href="../bagian-6/" class="btn btn-neutral float-left" title="Bagian 6, tombol darurat"><span class="icon icon-circle-arrow-left"></span> Sebelumnya</a>
+        <a href="../tantangan/" class="btn btn-neutral float-right" title="Tantangan">Selanjutnya <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Dibangun dengan <a href="https://www.mkdocs.org/">MkDocs</a> menggunakan <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> yang disediakan oleh <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versi">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/hendrieepis/esp32-kamar-ibu" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../bagian-6/" style="color: #fcfcfc">&laquo; Sebelumnya</a></span>
+    
+    
+      <span><a href="../tantangan/" style="color: #fcfcfc">Selanjutnya &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

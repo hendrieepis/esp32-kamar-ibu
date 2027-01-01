@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="id" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://hendrieepis.github.io/esp32-kamar-ibu/tantangan-pintu-tirai/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Tantangan, pintu dan tirai - Kamar Ibu, ESP32-S3 + DeepSeek</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../gaya.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Tantangan, pintu dan tirai";
+        var mkdocs_page_input_path = "tantangan-pintu-tirai.md";
+        var mkdocs_page_url = "/esp32-kamar-ibu/tantangan-pintu-tirai/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Kamar Ibu, ESP32-S3 + DeepSeek
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Telusuri dokumen" aria-label="Telusuri dokumen" title="Ketik istilah pencarian di sini" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu navigasi">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Mulai di sini</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../persiapan/">Yang disiapkan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../memasang/">Memasang program</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../deepseek/">Kenalan dengan DeepSeek</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../bagian-1/">Bagian 1, LED RGB</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../bagian-2/">Bagian 2, tiga LED</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../bagian-3/">Bagian 3, relay</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../bagian-4/">Bagian 4, buzzer</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../bagian-5/">Bagian 5, sensor suhu</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../bagian-6/">Bagian 6, tombol darurat</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../menggabungkan/">Menggabungkan semuanya</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tantangan/">Tantangan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tantangan-cahaya/">Tantangan, sensor cahaya</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tantangan-kenop/">Tantangan, kenop</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Tantangan, pintu dan tirai</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#1-pasang">1. Pasang</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2-masukan-sensor-pintu">2. Masukan: sensor pintu</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#3-keluaran-tirai">3. Keluaran: tirai</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#4-tambahkan-blok-di-surat">4. Tambahkan blok di surat</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#5-uji">5. Uji</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#memilih-pin">Memilih pin</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../kunci/">Kunci di dalam papan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../masalah/">Kalau ada masalah</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../catatan/">Catatan</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menu navigasi seluler">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Kamar Ibu, ESP32-S3 + DeepSeek</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Dokumen"></a></li>
+      <li class="breadcrumb-item active">Tantangan, pintu dan tirai</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="tantangan-sensor-pintu-dan-tirai">Tantangan: sensor pintu dan tirai</h1>
+<p><strong>Soalnya:</strong> tambahkan satu <strong>masukan</strong> dan satu <strong>keluaran</strong> yang tidak ada di kit. Folder jawabannya: <code>tantangan-pintu-tirai</code>.</p>
+<p>Alat: <strong>sensor pintu magnet</strong> pin <strong>7</strong>, <strong>servo</strong> untuk tirai pin <strong>15</strong>.</p>
+<h2 id="1-pasang">1. Pasang</h2>
+<ul>
+<li><strong>Sensor pintu:</strong> satu kaki ke pin 7, satu ke GND.</li>
+<li><strong>Servo:</strong> kabel sinyal ke pin 15. Servo memakai sumber 5V sendiri, dan GND-nya disatukan dengan papan.</li>
+</ul>
+<h2 id="2-masukan-sensor-pintu">2. Masukan: sensor pintu</h2>
+<p>Dibaca, lalu jadi kata. Pemeriksa dan <code>gerakkan()</code> tidak berubah:</p>
+<pre><code class="language-cpp">const int PIN_PINTU = 7;   // saklar magnet: satu kaki ke pin 7, satu ke GND
+pinMode(PIN_PINTU, INPUT_PULLUP);
+s += digitalRead(PIN_PINTU) == LOW ? &quot;, pintu tertutup&quot; : &quot;, pintu terbuka&quot;;
+</code></pre>
+<h2 id="3-keluaran-tirai">3. Keluaran: tirai</h2>
+<p>Empat tambahan, seperti di <a href="../menggabungkan/#empat-tambahan-untuk-tiap-alat">Menggabungkan</a>. Pinnya dan servonya:</p>
+<pre><code class="language-cpp">const int PIN_TIRAI = 15;  // kabel sinyal servo
+ledcAttach(PIN_TIRAI, 50, 14);     // servo: 50 kali sedetik
+</code></pre>
+<p>Yang menggerakkan dan melaporkan:</p>
+<pre><code class="language-cpp">ledcWrite(PIN_TIRAI, kini.tirai ? 1638 : 819);  // 2 milidetik terbuka, 1 milidetik tertutup
+s += &quot;, tirai &quot; + String(kini.tirai);
+</code></pre>
+<p>Di <code>perintah.h</code>, satu catatan di <code>struct Perintah</code> dan satu baris di pemeriksa:</p>
+<pre><code class="language-cpp">int tirai = 0;                        // 1 terbuka, 0 tertutup
+if (!angka(ubah[&quot;tirai&quot;], 1, baru.tirai)) return false;
+</code></pre>
+<h2 id="4-tambahkan-blok-di-surat">4. Tambahkan blok di surat</h2>
+<pre><code class="language-cpp">// Tantangan: sensor pintu dan tirai
+&quot;Sensor pintu memberi tahu pintu terbuka atau tertutup. &quot;
+&quot;Alat \&quot;tirai\&quot;: 1 terbuka, 0 tertutup. Mau tidur: 0. &quot;
+</code></pre>
+<p>"Mau tidur" sekarang menggerakkan dua alat: lampu dan tirai. Itu bukan tabrakan, karena alatnya berbeda.</p>
+<h2 id="5-uji">5. Uji</h2>
+<table>
+<thead>
+<tr>
+<th>Ketik</th>
+<th>Yang diharapkan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pintunya sudah ditutup belum?</td>
+<td>menjawab sesuai pintunya, tidak ada alat yang berubah</td>
+</tr>
+<tr>
+<td>buka tirainya dong</td>
+<td>tirai terbuka</td>
+</tr>
+<tr>
+<td>aku mau tidur ya</td>
+<td>lampu redup, tirai tertutup</td>
+</tr>
+<tr>
+<td>aduh gerah ya</td>
+<td>relay menyala, tirai tidak berubah</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Yang belum kami coba</p>
+<p>Sensor pintu dan servo sungguhan belum kami pasang. Yang diuji jawaban DeepSeek-nya dan kompilasi programnya. Kalau servo kalian berputar terlalu jauh atau kurang, ubah angka 1638 dan 819 sedikit demi sedikit.</p>
+</div>
+<h2 id="memilih-pin">Memilih pin</h2>
+<p>Hindari pin yang sudah dipakai di <a href="../persiapan/#tabel-pin">tabel pin</a>. Di ESP32-S3 dengan PSRAM 8 MB seperti N16R8, pin 26 sampai 37 dipakai memori, 19 dan 20 dipakai USB, serta 0, 3, 45, dan 46 berpengaruh waktu papan menyala. Untuk sensor analog, pakai pin 1 sampai 10, karena pin analog yang lain bisa terganggu Wi-Fi.</p>
+<p><a class="tombol" href="../kunci/">Lanjut ke kunci di dalam papan</a></p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navigasi Footer">
+        <a href="../tantangan-kenop/" class="btn btn-neutral float-left" title="Tantangan, kenop"><span class="icon icon-circle-arrow-left"></span> Sebelumnya</a>
+        <a href="../kunci/" class="btn btn-neutral float-right" title="Kunci di dalam papan">Selanjutnya <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Dibangun dengan <a href="https://www.mkdocs.org/">MkDocs</a> menggunakan <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> yang disediakan oleh <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versi">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/hendrieepis/esp32-kamar-ibu" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../tantangan-kenop/" style="color: #fcfcfc">&laquo; Sebelumnya</a></span>
+    
+    
+      <span><a href="../kunci/" style="color: #fcfcfc">Selanjutnya &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

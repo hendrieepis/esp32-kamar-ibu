@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="id" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://hendrieepis.github.io/esp32-kamar-ibu/persiapan/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Yang disiapkan - Kamar Ibu, ESP32-S3 + DeepSeek</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../gaya.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Yang disiapkan";
+        var mkdocs_page_input_path = "persiapan.md";
+        var mkdocs_page_url = "/esp32-kamar-ibu/persiapan/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Kamar Ibu, ESP32-S3 + DeepSeek
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Telusuri dokumen" aria-label="Telusuri dokumen" title="Ketik istilah pencarian di sini" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu navigasi">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Mulai di sini</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Yang disiapkan</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#kalau-kalian-sudah-kenal-arduino-uno">Kalau kalian sudah kenal Arduino Uno</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tabel-pin">Tabel pin</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#istilah-yang-akan-muncul">Istilah yang akan muncul</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../memasang/">Memasang program</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../deepseek/">Kenalan dengan DeepSeek</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../bagian-1/">Bagian 1, LED RGB</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../bagian-2/">Bagian 2, tiga LED</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../bagian-3/">Bagian 3, relay</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../bagian-4/">Bagian 4, buzzer</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../bagian-5/">Bagian 5, sensor suhu</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../bagian-6/">Bagian 6, tombol darurat</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../menggabungkan/">Menggabungkan semuanya</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tantangan/">Tantangan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tantangan-cahaya/">Tantangan, sensor cahaya</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tantangan-kenop/">Tantangan, kenop</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tantangan-pintu-tirai/">Tantangan, pintu dan tirai</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../kunci/">Kunci di dalam papan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../masalah/">Kalau ada masalah</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../catatan/">Catatan</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menu navigasi seluler">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Kamar Ibu, ESP32-S3 + DeepSeek</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Dokumen"></a></li>
+      <li class="breadcrumb-item active">Yang disiapkan</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="yang-disiapkan">Yang disiapkan</h1>
+<p><img alt="Peta alat dan pin-nya di papan" src="../gambar/papan.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Barang</th>
+<th>Dipakai di</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Papan ESP32-S3</td>
+<td>semua bagian</td>
+<td>kami memakai kit ESP32-S3 N16R8</td>
+</tr>
+<tr>
+<td>Kabel USB data dan laptop</td>
+<td>semua bagian</td>
+<td>kabel yang cuma untuk mengisi daya tidak bisa dipakai</td>
+</tr>
+<tr>
+<td>Wi-Fi 2,4 GHz</td>
+<td>semua bagian</td>
+<td>ESP32-S3 tidak bisa memakai Wi-Fi 5 GHz</td>
+</tr>
+<tr>
+<td>Akun DeepSeek dan sedikit saldo</td>
+<td>semua bagian</td>
+<td>dibuat di <a href="../memasang/#3-buat-kunci-deepseek">Memasang program</a></td>
+</tr>
+<tr>
+<td>Lampu WS2812</td>
+<td>bagian 1</td>
+<td>sering sudah menempel di papan ESP32-S3</td>
+</tr>
+<tr>
+<td>3 LED</td>
+<td>bagian 2</td>
+<td>dengan resistor</td>
+</tr>
+<tr>
+<td>Modul relay dan kipas USB</td>
+<td>bagian 3</td>
+<td></td>
+</tr>
+<tr>
+<td>Buzzer pasif</td>
+<td>bagian 4</td>
+<td></td>
+</tr>
+<tr>
+<td>DHT11 dan LM35</td>
+<td>bagian 5</td>
+<td></td>
+</tr>
+<tr>
+<td>Sensor cahaya (LDR)</td>
+<td><a href="../tantangan-cahaya/">tantangan cahaya</a></td>
+<td>dengan resistor 10k</td>
+</tr>
+<tr>
+<td>Potensiometer 10k dan 1 tombol</td>
+<td><a href="../tantangan-kenop/">tantangan kenop</a></td>
+<td></td>
+</tr>
+<tr>
+<td>2 tombol</td>
+<td>bagian 6</td>
+<td></td>
+</tr>
+<tr>
+<td>Sensor pintu magnet dan servo</td>
+<td><a href="../tantangan-pintu-tirai/">tantangan pintu dan tirai</a></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Belum punya semuanya? Mulai saja dari yang ada. Bagian yang alatnya belum ada bisa dicoba nanti.</p>
+<h2 id="kalau-kalian-sudah-kenal-arduino-uno">Kalau kalian sudah kenal Arduino Uno</h2>
+<p>Kodenya mirip. Yang beda:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Arduino Uno</th>
+<th>ESP32-S3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tegangan pin</td>
+<td>5 volt</td>
+<td><strong>3,3 volt</strong>, jangan diberi 5 volt</td>
+</tr>
+<tr>
+<td>Wi-Fi</td>
+<td>perlu modul tambahan</td>
+<td>sudah ada di dalam chip</td>
+</tr>
+<tr>
+<td><code>analogRead</code></td>
+<td>0 sampai 1023</td>
+<td>0 sampai 4095</td>
+</tr>
+<tr>
+<td>Dua pekerjaan bersamaan</td>
+<td>tidak ada bawaannya</td>
+<td>bisa, dipakai di <a href="../bagian-6/">bagian 6</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="tabel-pin">Tabel pin</h2>
+<p>Kalau kit kalian sudah terangkai, cocokkan nomor pin-nya. Kalau merangkai sendiri, ikuti kolom kanan.</p>
+<table>
+<thead>
+<tr>
+<th>Alat</th>
+<th>Pin</th>
+<th>Cara menyambung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WS2812</td>
+<td>48</td>
+<td>DIN ke pin 48</td>
+</tr>
+<tr>
+<td>LED makan, minum, obat</td>
+<td>21, 47, 38</td>
+<td>pin, resistor 220 ohm, kaki panjang LED, kaki pendek ke GND</td>
+</tr>
+<tr>
+<td>Relay</td>
+<td>41</td>
+<td>IN ke pin 41, VCC dan GND sesuai modulnya</td>
+</tr>
+<tr>
+<td>Buzzer pasif</td>
+<td>42</td>
+<td>satu kaki ke pin 42, satu ke GND</td>
+</tr>
+<tr>
+<td>DHT11</td>
+<td>2</td>
+<td>data ke pin 2, VCC ke 3V3, GND</td>
+</tr>
+<tr>
+<td>LM35</td>
+<td>5</td>
+<td>kaki tengah ke pin 5, VCC ke <strong>5V</strong>, GND</td>
+</tr>
+<tr>
+<td>LDR</td>
+<td>6</td>
+<td>3V3, LDR, pin 6, resistor 10k, GND</td>
+</tr>
+<tr>
+<td>Potensiometer</td>
+<td>4</td>
+<td>kaki tengah ke pin 4, dua kaki lain ke 3V3 dan GND</td>
+</tr>
+<tr>
+<td>BTN2, kirim</td>
+<td>40</td>
+<td>satu kaki ke pin 40, satu ke GND</td>
+</tr>
+<tr>
+<td>BTN1, matikan semua</td>
+<td>39</td>
+<td>satu kaki ke pin 39, satu ke GND</td>
+</tr>
+<tr>
+<td>IO1, panggil</td>
+<td>1</td>
+<td>satu kaki ke pin 1, satu ke GND</td>
+</tr>
+</tbody>
+</table>
+<p>Rangkaian di kolom kanan adalah cara yang umum. Yang kami uji adalah kitnya, bukan rangkaian di breadboard.</p>
+<div class="admonition danger">
+<p class="admonition-title">Relay dan listrik</p>
+<p>Pakai <strong>kipas USB</strong> untuk belajar. Jangan menyambung listrik PLN 220 volt tanpa orang yang paham. Cabut USB dulu setiap kali mengubah kabel.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">LM35</p>
+<p>Kalau VCC dan GND-nya tertukar, LM35 bisa panas sekali. Cocokkan kakinya dengan datasheet sebelum USB disambungkan. Pasang di <strong>luar</strong> gelas, jangan dicelupkan.</p>
+</div>
+<h2 id="istilah-yang-akan-muncul">Istilah yang akan muncul</h2>
+<table>
+<thead>
+<tr>
+<th>Istilah</th>
+<th>Artinya di sini</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pin</strong></td>
+<td>kaki kecil di pinggir papan, tempat alat disambungkan. Tiap pin punya nomor</td>
+</tr>
+<tr>
+<td><strong>Digital</strong></td>
+<td>isinya cuma 0 atau 1, seperti saklar</td>
+</tr>
+<tr>
+<td><strong>Analog</strong></td>
+<td>isinya bisa sedikit, setengah, atau penuh, seperti keran air</td>
+</tr>
+<tr>
+<td><strong>Keluaran</strong></td>
+<td>ESP32 yang menyuruh: lampu, kipas, buzzer</td>
+</tr>
+<tr>
+<td><strong>Masukan</strong></td>
+<td>ESP32 yang membaca: sensor dan tombol</td>
+</tr>
+<tr>
+<td><strong>JSON</strong></td>
+<td>tulisan yang bentuknya rapi, supaya mudah dibaca program</td>
+</tr>
+<tr>
+<td><strong>Surat</strong></td>
+<td>petunjuk untuk AI yang kita tulis di program. Istilah umumnya <em>prompt</em></td>
+</tr>
+<tr>
+<td><strong>Kunci API</strong></td>
+<td>kode rahasia supaya DeepSeek tahu saldo siapa yang dipakai</td>
+</tr>
+<tr>
+<td><strong>Monitor</strong></td>
+<td>jendela untuk berbicara dengan papan lewat USB (Serial Monitor)</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Yang dikirim ke DeepSeek</p>
+<p>Kalimat yang kalian ketik dan keadaan kamarnya diproses di server DeepSeek. Jangan mengetik password atau rahasia. Tiap kalimat memakai sedikit saldo.</p>
+</div>
+<p><a class="tombol" href="../memasang/">Lanjut memasang program</a></p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navigasi Footer">
+        <a href=".." class="btn btn-neutral float-left" title="Mulai di sini"><span class="icon icon-circle-arrow-left"></span> Sebelumnya</a>
+        <a href="../memasang/" class="btn btn-neutral float-right" title="Memasang program">Selanjutnya <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Dibangun dengan <a href="https://www.mkdocs.org/">MkDocs</a> menggunakan <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> yang disediakan oleh <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versi">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/hendrieepis/esp32-kamar-ibu" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href=".." style="color: #fcfcfc">&laquo; Sebelumnya</a></span>
+    
+    
+      <span><a href="../memasang/" style="color: #fcfcfc">Selanjutnya &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
