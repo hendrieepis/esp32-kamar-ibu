@@ -1,0 +1,17 @@
+name: Kompilasi
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  kompilasi:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install platformio
+      # Kunci dan password asli tidak ada di repo, jadi dipakai isi contohnya.
+      - run: cp include/secrets.example.h include/secrets.h
+      - run: pio run || pio run  # default_envs: hari-9
+      - run: for h in 1 2 3 4 5 6 7 8; do pio run -e hari-$h || exit 1; done; pio run -e tambah-alat
+      - name: Uji pemeriksa jawaban
+        run: g++ -std=c++17 -Wall -I include -I .pio/libdeps/hari-9/ArduinoJson/src uji/uji.cpp -o /tmp/uji && /tmp/uji
