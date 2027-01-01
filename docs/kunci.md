@@ -24,6 +24,6 @@ Cara ini mudah karena papannya langsung bertanya ke DeepSeek. Akibatnya, **kunci
 
 ## Kalau mau dipakai orang lain
 
-Pindahkan kuncinya ke server. Papan cuma membawa kartu yang bisa dicabut kapan saja, dan kunci DeepSeek tidak pernah ada di dalamnya. Caranya ada di [episode 2: kunci di server](https://hendrieepis.github.io/esp32-kunci-di-server/).
+Pindahkan kuncinya ke server. Papan cuma membawa kartu yang bisa dicabut kapan saja, dan kunci DeepSeek tidak pernah ada di dalamnya. Caranya ada di [episode 3: kunci di server](https://hendrieepis.github.io/esp32-kunci-di-server/).
 
 [Kalau ada masalah](masalah.md){ .tombol }

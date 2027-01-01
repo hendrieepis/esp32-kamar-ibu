@@ -15,6 +15,6 @@ Yang ini belum kami coba.
 - **Kipas berhenti sendiri** setelah satu jam, tanpa bertanya ke AI. Petunjuk: catat `millis()` waktu kipas menyala, lalu cek selisihnya di `loop()`.
 - **Nada berbeda** untuk tiga kali panggil. Petunjuk: `ledcWriteTone(PIN_BUZZER, 3000)`.
 - **Gabungkan ketiga tantangan** di satu program. Cari tabrakannya: apa yang menggerakkan lampu, dan apa yang menggerakkan kipas?
-- **Pindahkan kuncinya ke server**, supaya papannya aman dibagikan. Caranya di [episode 2](https://hendrieepis.github.io/esp32-kunci-di-server/).
+- **Pindahkan kuncinya ke server**, supaya papannya aman dibagikan. Caranya di [episode 3](https://hendrieepis.github.io/esp32-kunci-di-server/).
 
 [Mulai dari sensor cahaya](tantangan-cahaya.md){ .tombol }

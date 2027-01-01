@@ -35,4 +35,4 @@ pio run    # sekalian mengunduh ArduinoJson
 g++ -std=c++17 -I bagian-6 -I .pio/libdeps/bagian-6/ArduinoJson/src uji/uji.cpp -o /tmp/uji && /tmp/uji
 ```
 
-Bagian dari seri ESP32 + AI. Lisensi: [MIT](LICENSE).
+Video: [episode 2 seri ESP32 + AI](https://youtu.be/-nK6ynqQS0M). Lisensi: [MIT](LICENSE).

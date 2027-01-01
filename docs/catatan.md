@@ -36,4 +36,6 @@ Kalimat uji tiap bagian diulang 20 kali, kalimat tantangan 10 kali. Cerita di pe
 - [Dokumentasi Arduino untuk ESP32](https://docs.espressif.com/projects/arduino-esp32/)
 - [ArduinoJson](https://arduinojson.org/)
 
-Sebelumnya: [episode 1, remote kalimat bebas](https://hendrieepis.github.io/esp32-remote-kalimat/). Lanjutan yang paling pas: [episode 2, kunci di server](https://hendrieepis.github.io/esp32-kunci-di-server/). Mau yang lebih sederhana dulu? [Lampu perasaan](https://hendrieepis.github.io/esp32-lampu-perasaan/), cukup satu papan tanpa merangkai apa pun.
+Sebelumnya: [episode 1, remote kalimat bebas](https://hendrieepis.github.io/esp32-remote-kalimat/). Lanjutan yang paling pas: [episode 3, kunci di server](https://hendrieepis.github.io/esp32-kunci-di-server/). Mau yang lebih sederhana dulu? [Lampu perasaan](https://hendrieepis.github.io/esp32-lampu-perasaan/), cukup satu papan tanpa merangkai apa pun.
+
+Videonya: [episode 2 seri ESP32 + AI](https://youtu.be/-nK6ynqQS0M).
