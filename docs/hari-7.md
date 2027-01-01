@@ -52,4 +52,38 @@ Tombolnya cuma mengirim kalimat yang sudah disiapkan. Bagi DeepSeek, itu sama sa
 
 Arahnya terbalik? Tukar kabel 3V3 dan GND di kenopnya.
 
+## Yuk, intip kodenya
+
+### Siapkan pinnya
+
+```cpp
+const int PIN_KENOP = 4, PIN_KIRIM = 40;
+pinMode(PIN_KIRIM, INPUT_PULLUP);
+```
+
+Kenop di pin empat, tombol di pin empat puluh.
+
+Tombolnya dijadikan masukan. Kata pullup artinya, selama tidak ditekan, pinnya ditahan di angka satu. Waktu ditekan, tersambung ke ground, jadi nol.
+
+### Waktu tombolnya ditekan
+
+```cpp
+if (digitalRead(PIN_KIRIM) == LOW) {
+  jalankan("Ibu menekan tombol. Kenop rasanya " + String(persen(PIN_KENOP)) + ".");
+  while (digitalRead(PIN_KIRIM) == LOW) delay(20);  // tunggu dilepas
+}
+```
+
+Kalau terbaca low, berarti sedang ditekan. Kenopnya dibaca, jadi persen, lalu ditempel ke kalimat.
+
+Lalu untuk apa baris ini? Menunggu tombolnya dilepas. Jadi sekali tekan, cuma satu kalimat yang terkirim.
+
+### Kenalkan di surat
+
+```cpp
+"Kenop rasa diputar Ibu: di bawah 30 kedinginan, kipas 0. Di atas 70 kegerahan, kipas 1. Di antaranya nyaman. "
+```
+
+Di surat, angkanya diberi arti. Di bawah tiga puluh, kedinginan. Di atas tujuh puluh, kegerahan. Di antaranya, nyaman.
+
 [Lanjut ke hari 8](hari-8.md){ .tombol }

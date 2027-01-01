@@ -45,4 +45,29 @@ Di surat, bentuk JSON-nya ditambah `kipas`, lalu:
 
 Ibu tidak menyebut "kipas" sama sekali, dan itulah gunanya AI di sini.
 
+## Yuk, intip kodenya
+
+### Siapkan, lalu gerakkan
+
+```cpp
+const int PIN_KIPAS = 41;
+pinMode(PIN_KIPAS, OUTPUT);
+digitalWrite(PIN_KIPAS, kini.kipas);
+```
+
+Cuma tiga baris. Beri nama pinnya, jadikan keluaran, lalu beri angkanya.
+
+Waktu angkanya satu, relaynya menyambung, dan kipasnya mendapat listrik. Waktu nol, sambungannya lepas.
+
+### Kenalkan di surat
+
+```cpp
+"{\"warna\":[0,0,0],\"makan\":0,\"minum\":0,\"obat\":0,\"kipas\":0,\"pesan\":\"Halo, Bu!\"}. "
+"Kipas: 1 menyala, 0 mati. Ibu kegerahan: 1. Ibu kedinginan atau meriang: 0. "
+```
+
+Di surat, contoh jawabannya ditambah satu nama, kipas. Garis miring itu cuma cara menulis tanda kutip di dalam program.
+
+Lalu artinya. Ibu kegerahan, satu. Ibu kedinginan atau meriang, nol. Lihat, kita menulis keadaannya, bukan semua kalimatnya.
+
 [Lanjut ke hari 4](hari-4.md){ .tombol }

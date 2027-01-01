@@ -13,7 +13,9 @@ Buka **Monitor**, lalu ketik satu kalimat. Angka di dalam kurung siku memberi ta
 | "Tidak ada internet." | Wi-Fi-nya putus. Tombol BTN1 dan IO1 tetap bekerja |
 | "Jawabannya aneh. Alatnya tidak diubah." | jawabannya tidak lolos pemeriksaan. Ketik lagi. Sering terjadi setelah surat diubah? Cek bentuk JSON-nya |
 | Mengaku punya alat yang tidak ada | pastikan kalimat "Alat dan sensormu cuma yang disebut di surat ini" tidak terhapus |
-| Lampu ikut menyala di kamar gelap | [batas yang kami tahu](hari-6.md#4-uji) |
+| Lampu ikut menyala di kamar gelap | di hari 6 sampai 8 memang sering. Hari 9 memasang [pagarnya](hari-9.md#4-pagar-di-program) |
+| Pesannya benar, tapi alatnya tidak berubah | lihat `ubah` di Monitor. Nama alatnya harus ada di sana, dan di pilihan `ubah` di surat |
+| Jawabannya berubah-ubah untuk kalimat yang sama | mungkin dua aturan [bertabrakan](hari-9.md#3-kalau-dua-aturan-bertabrakan) |
 
 ## Alatnya
 

@@ -25,6 +25,15 @@ int main() {
   cek("kipas pakai kata", tolak(R"({"kipas":"nyala"})"));
   cek("kipas benar, obat ngawur", tolak(R"({"kipas":0,"obat":7})"));
   cek("bunyi lima", tolak(R"({"bunyi":5})"));
+  Perintah q; q.kipas = 1; q.merah = 9; q.obat = 1;
+  cek("cuma kipas yang diubah", periksa(R"({"ubah":["kipas"],"warna":[255,255,255],"obat":0,"kipas":0,"bunyi":3})", q)
+      && q.kipas == 0 && q.merah == 9 && q.obat == 1 && q.bunyi == 0);
+  cek("ubah kosong", periksa(R"({"ubah":[],"warna":[255,255,255],"kipas":1,"pesan":"Masih panas"})", q)
+      && q.kipas == 0 && q.merah == 9 && q.pesan == "Masih panas");
+  cek("ubah dua alat", periksa(R"({"ubah":["warna","bunyi"],"warna":[1,2,3],"bunyi":1,"obat":0})", q)
+      && q.merah == 1 && q.bunyi == 1 && q.obat == 1);
+  cek("ubah bukan daftar", tolak(R"({"ubah":"kipas","kipas":0})"));
+  cek("di luar daftar tetap diperiksa", tolak(R"({"ubah":[],"kipas":7})"));
   printf("gagal=%d\n", gagal);
   return gagal;
 }

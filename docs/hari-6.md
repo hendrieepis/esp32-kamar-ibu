@@ -56,8 +56,36 @@ Setelah itu, 10 dari 10 percobaan benar, dengan sensor tiruan di laptop.
 
 !!! note "Batas yang kami tahu"
 
-    Di kamar gelap, lampunya kadang ikut menyala untuk kalimat yang tidak ada hubungannya, misalnya "ibu sudah makan". Kami sudah mencoba beberapa kalimat surat dan belum menemukan obatnya yang tidak merusak bagian lain.
+    Di kamar gelap, lampunya kadang ikut menyala untuk kalimat yang tidak ada hubungannya, misalnya "ibu sudah makan". Obatnya dipasang di [hari 9](hari-9.md#4-pagar-di-program).
 
 **Pelajaran hari ini:** yang kemarin benar bisa jadi salah setelah ada alat baru. Selalu uji lagi yang lama.
+
+## Yuk, intip kodenya
+
+### Jadikan persen
+
+```cpp
+int persen(int pin) {
+  long jumlah = 0;
+  for (int i = 0; i < 16; i++) jumlah += analogRead(pin);
+  return jumlah / 16 * 100 / 4095;
+}
+```
+
+`analogRead` menghasilkan angka nol sampai empat ribu sembilan puluh lima. Dibaca enam belas kali juga, supaya tenang.
+
+Angka sebesar itu susah dibayangkan. Jadi diubah ke persen, nol sampai seratus.
+
+### Gelap atau terang
+
+```cpp
+const int BATAS_GELAP = 30;  // persen, sesuaikan dengan kamar kalian
+s += persen(PIN_CAHAYA) < BATAS_GELAP ? ", kamar gelap, perlu lampu untuk membaca"
+                                      : ", kamar terang, cukup untuk membaca tanpa lampu";
+```
+
+Batasnya tiga puluh persen. Kamar kalian pasti berbeda, jadi angka ini boleh diganti.
+
+Tanda tanya di sini artinya memilih. Kalau di bawah batas, pakai kalimat gelap. Kalau tidak, pakai kalimat terang.
 
 [Lanjut ke hari 7](hari-7.md){ .tombol }

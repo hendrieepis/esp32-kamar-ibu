@@ -9,7 +9,7 @@ Ini halaman terpentingnya. Dengan resep ini, kalian bisa menambah alat apa saja.
 | Contoh | sensor pintu, sensor gerak, sensor tanah | tirai, lampu lain, pompa |
 | Siapa yang bekerja | ESP32 membaca | ESP32 menggerakkan |
 | Langkah 1 | baca pin-nya | kenalkan di surat |
-| Langkah 2 | tempelkan katanya ke keadaan | tambahkan namanya di pemeriksa |
+| Langkah 2 | tempelkan katanya ke keadaan | tambahkan namanya di pemeriksa dan pagarnya |
 | Langkah 3 | kenalkan di surat | satu baris di `gerakkan()` |
 
 Contoh jadinya ada di folder `tambah-alat`.
@@ -50,18 +50,25 @@ Kabel sinyal servo ke pin 15. Servo memakai sumber 5V sendiri, dan GND-nya disat
 "Tirai: 1 terbuka, 0 tertutup. Mau tidur: tutup. "
 ```
 
+Namanya juga masuk ke pilihan `ubah`. Kalau lupa, perubahan tirainya tidak akan dipakai:
+
+```cpp
+"pilih dari warna, makan, minum, obat, kipas, bunyi, tirai. "
+```
+
 Keadaannya juga dikirim, di `bacaKeadaan()`:
 
 ```cpp
 s += ", tirai " + String(kini.tirai);
 ```
 
-**2. Tambahkan di pemeriksa.** Di `perintah.h`, satu baris di `struct Perintah` dan satu baris di `periksa()`:
+**2. Tambahkan di pemeriksa.** Di `perintah.h`, satu baris di `struct Perintah` dan dua baris di `periksa()`, yaitu batas angka dan [pagarnya](hari-9.md#4-pagar-di-program):
 
 ```cpp
 int tirai = 0;                        // 1 terbuka, 0 tertutup
 
 if (!angka(d["tirai"], 1, baru.tirai)) return false;
+if (!diubah(d, "tirai")) baru.tirai = p.tirai;
 ```
 
 **3. Gerakkan.** Di `setup()` dan `gerakkan()`:
@@ -82,7 +89,7 @@ ledcWrite(PIN_TIRAI, kini.tirai ? 1638 : 819);  // 2 milidetik terbuka, 1 milide
 
 1. **Satu alat sekali waktu.** Jangan memasang tiga sekaligus.
 2. **Coba tanpa AI dulu.** Kalau belum jalan, masalahnya di kabel.
-3. **Cari aturan lama yang bentrok.** Ganti, jangan ditumpuk. Ingat [hari 6](hari-6.md).
+3. **Cari aturan lama yang bentrok.** Ganti, jangan ditumpuk. Kalau dua-duanya perlu, [tulis pemenangnya](hari-9.md#3-kalau-dua-aturan-bertabrakan).
 4. **Uji lagi kalimat yang lama.**
 
 ## Memilih pin

@@ -59,4 +59,33 @@ Tidak. Hari ini tidak ada yang berubah di surat.
 
 **Ingat pembagiannya:** kalimat manusia serahkan ke AI, yang mendadak serahkan ke tombol.
 
+## Yuk, intip kodenya
+
+### Mematikan semuanya
+
+```cpp
+void matikanSemua() {
+  rgbLedWrite(PIN_LAMPU, 0, 0, 0);
+  for (int pin : {PIN_MAKAN, PIN_MINUM, PIN_OBAT, PIN_KIPAS}) digitalWrite(pin, LOW);
+  ledcWrite(PIN_BUZZER, 0);
+  dibatalkan = true;
+}
+```
+
+Lampunya diberi nol. Tiga pengingat dan kipas dimatikan. Buzzernya diam.
+
+Baris terakhir ini catatan. Kalau jawaban DeepSeek datang terlambat, jawabannya tidak dipakai lagi.
+
+### Berjalan di samping
+
+```cpp
+bool ditekan = digitalRead(PIN_PANGGIL) == LOW;
+if (ditekan != memanggil) ledcWrite(PIN_BUZZER, ditekan ? 512 : 0);
+xTaskCreate(jagaTombol, "tombol", 4096, NULL, 1, NULL);
+```
+
+Tombol panggil lebih sederhana. Ditekan, berbunyi. Dilepas, diam.
+
+Baris ini menjalankan penjaga tombolnya di samping loop. Seperti dua orang yang bekerja bersamaan. Satu menunggu jawaban, satu lagi menjaga tombol.
+
 [Lanjut ke hari 9](hari-9.md){ .tombol }

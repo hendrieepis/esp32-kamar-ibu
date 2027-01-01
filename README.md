@@ -24,7 +24,7 @@ Lampu makan padam, lampu kamar meredup, kipas berputar. Satu kalimat, tiga alat.
 | `hari-6` | sensor cahaya (LDR) | 6 |
 | `hari-7` | kenop dan tombol kirim | 4 dan 40 |
 | `hari-8` | tombol matikan semua dan tombol panggil | 39 dan 1 |
-| `hari-9` | semuanya digabung | |
+| `hari-9` | semuanya digabung: pengecualian dan pagar `ubah` | |
 | `tambah-alat` | contoh sensor pintu dan tirai | 7 dan 15 |
 
 Ini proyek belajar, **bukan alat kesehatan atau keselamatan**. Kunci DeepSeek disimpan di dalam papan: jangan bagikan papannya dan jangan unggah `secrets.h`. Jangan menyambung listrik PLN ke relay tanpa orang yang paham.

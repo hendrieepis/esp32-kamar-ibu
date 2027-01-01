@@ -82,4 +82,39 @@ Di `gerakkan()`, warnanya dibagi tiga supaya lampunya tidak silau:
 rgbLedWrite(PIN_LAMPU, kini.merah / 3, kini.hijau / 3, kini.biru / 3);
 ```
 
+## Yuk, intip kodenya
+
+### Diberi nama dulu
+
+```cpp
+const int PIN_LAMPU = 48;
+Perintah kini;  // keadaan alat sekarang
+```
+
+Pertama, nomor pinnya diberi nama. Kalau pinnya pindah, cukup ganti di baris ini.
+
+Lalu ada catatan bernama `kini`. Isinya keadaan semua alat sekarang. Merahnya berapa, hijaunya berapa, birunya berapa.
+
+### Menunggu kalimat
+
+```cpp
+void loop() {
+  String kalimat = bacaKetikan();
+  if (kalimat != "") jalankan(kalimat);
+  delay(20);
+}
+```
+
+Bagian loop diulang terus. Dia melihat, ada ketikan atau tidak. Kalau kalimatnya tidak kosong, langsung dijalankan.
+
+### Menggerakkan lampu
+
+```cpp
+void gerakkan() {
+  rgbLedWrite(PIN_LAMPU, kini.merah / 3, kini.hijau / 3, kini.biru / 3);
+}
+```
+
+Setelah jawabannya datang, tiga angka tadi diberikan ke lampu. Semuanya dibagi tiga, supaya tidak silau.
+
 [Lanjut ke hari 2](hari-2.md){ .tombol }

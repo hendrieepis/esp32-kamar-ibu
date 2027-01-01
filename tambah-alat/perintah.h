@@ -20,6 +20,13 @@ inline bool angka(JsonVariantConst nilai, int paling, int &hasil) {
   return true;
 }
 
+// Mulai hari 9, AI menyebut alat yang diubah. Yang tidak disebut, dibiarkan.
+inline bool diubah(const JsonDocument &d, const char *alat) {
+  if (d["ubah"].isNull()) return true;  // hari 1 sampai 8 belum memakainya
+  for (JsonVariantConst nama : d["ubah"].as<JsonArrayConst>()) if (nama == alat) return true;
+  return false;
+}
+
 // Satu saja yang aneh, semuanya ditolak dan `p` tidak berubah.
 inline bool periksa(const char *jawaban, Perintah &p) {
   JsonDocument d;
@@ -35,6 +42,16 @@ inline bool periksa(const char *jawaban, Perintah &p) {
   if (!angka(d["makan"], 1, baru.makan) || !angka(d["minum"], 1, baru.minum) || !angka(d["obat"], 1, baru.obat)) return false;
   if (!angka(d["kipas"], 1, baru.kipas) || !angka(d["bunyi"], 3, baru.bunyi)) return false;
   if (!angka(d["tirai"], 1, baru.tirai)) return false;  // BARU
+  if (!d["ubah"].isNull() && !d["ubah"].is<JsonArrayConst>()) return false;
+
+  // Alat di luar daftar "ubah" dikembalikan ke keadaan lama.
+  if (!diubah(d, "warna")) { baru.merah = p.merah; baru.hijau = p.hijau; baru.biru = p.biru; }
+  if (!diubah(d, "makan")) baru.makan = p.makan;
+  if (!diubah(d, "minum")) baru.minum = p.minum;
+  if (!diubah(d, "obat"))  baru.obat = p.obat;
+  if (!diubah(d, "kipas")) baru.kipas = p.kipas;
+  if (!diubah(d, "bunyi")) baru.bunyi = 0;
+  if (!diubah(d, "tirai")) baru.tirai = p.tirai;  // BARU
   baru.pesan = d["pesan"] | "";
   p = baru;
   return true;

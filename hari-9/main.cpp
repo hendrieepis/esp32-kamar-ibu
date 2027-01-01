@@ -18,7 +18,7 @@ const char SURAT[] =
     "Alat dan sensormu cuma yang disebut di surat ini. Selain itu belum ada: "
     "bilang belum ada, jangan menebak dan jangan mengaku sudah melakukannya. "
     "Jawab selalu dengan JSON berisi: "
-    "{\"warna\":[0,0,0],\"makan\":0,\"minum\":0,\"obat\":0,\"kipas\":0,\"bunyi\":0,\"pesan\":\"Halo, Bu!\"}. "
+    "{\"ubah\":[\"kipas\"],\"warna\":[0,0,0],\"makan\":0,\"minum\":0,\"obat\":0,\"kipas\":0,\"bunyi\":0,\"pesan\":\"Halo, Bu!\"}. "
     "Warna: lampu kamar, yaitu merah, hijau, biru, masing-masing 0 sampai 255, mati berarti [0,0,0]. "
     "Mau membaca: putih terang kalau kamar gelap, mati kalau kamar terang. "
     "Mau tidur: oranye redup, tiap angka paling banyak 40. "
@@ -30,6 +30,12 @@ const char SURAT[] =
     "Suhu kamar di atas 30 derajat berarti panas. Gelas di atas 45 derajat berarti tehnya masih panas. "
     "Kenop rasa diputar Ibu: di bawah 30 kedinginan, kipas 0. Di atas 70 kegerahan, kipas 1. Di antaranya nyaman. "
     "Pesan: bahasa Indonesia yang hangat, paling banyak 60 huruf, tanpa emoji, jangan memberi saran obat. "
+    "Kalau dua aturan bertemu: meriang mengalahkan gerah, kipas 0. "
+    "Masih mau membaca sebelum tidur: ikuti aturan membaca. "
+    "Mau tidur saja: kipas tetap seperti sekarang. "
+    "Ubah: tulis dulu alat yang perlu berubah karena kalimat Ibu, "
+    "pilih dari warna, makan, minum, obat, kipas, bunyi. "
+    "Warna cuma kalau Ibu membicarakan membaca, tidur, atau lampu. Cuma bertanya: kosong. "
     "Alat yang tidak berhubungan dengan kalimat Ibu, tulis sama seperti sekarang.";
 
 Perintah kini;  // keadaan alat sekarang
